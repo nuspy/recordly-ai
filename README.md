@@ -1,15 +1,6 @@
-<!-- DRAFT — not published. Notes for Pluto:
-     - Robot-family banner placeholder below: robot with clapperboard, TaDaMoo family.
-     - Fork identity first and honest: upstream Recordly credited, AGPL-3.0,
-       download links point to THIS fork's build-from-source, not upstream releases
-       (current README sends users to upstream downloads — that ends here).
-     - No downloadable fork release claimed: none exists yet. Build from source.
-     - Name decision still open (borrowed upstream name) — flagged in limits.
--->
+<p align="center"><img src="assets/header-light.webp" width="100%" alt="recordly-ai"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/desktop.webp" width="420" alt="TaDaMoo robot family"></p>
-
-<p align="center"><b>Recordly AI</b></p>
+# recordly-ai
 
 <p align="center"><b>Your agent shoots the demo. You just say what to show.</b></p>
 
@@ -145,3 +136,6 @@ Upstream: a mature recorder and editor. The fork: REST API, headless server, liv
 ---
 
 *Recordly AI is part of a small solar system of local-first AI products by Andrea Taini — the harness is [TaDaMoo](https://tadamoo.com); this is the camera crew. Fork of [webadderallorg/Recordly](https://github.com/webadderallorg/Recordly), AGPL-3.0.*
+
+---
+<p align="center"><sub>Part of the <a href="https://github.com/nuspy">nuspy</a> solar system · built by Andrea Taini, AI systems architect</sub></p>
