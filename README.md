@@ -15,7 +15,7 @@ Recordly AI does not move the mouse. The agent drives your application; Recordly
 
 ## Install
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/settings.webp" alt="Robot setting up Recordly AI">
+<img align="right" width="180" src="assets/vignettes/install.webp" alt="">
 
 
 There is no downloadable build of this fork yet — that is the first item on its own roadmap, stated plainly instead of sending you to someone else's release. Build from source:
@@ -47,7 +47,7 @@ Platforms: Windows 10 build 19041+ (native Windows Graphics Capture helper, WASA
 
 ## What the fork adds
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/skill.webp" alt="Robot adding the agent layer">
+<img align="right" width="180" src="assets/vignettes/fork-adds.webp" alt="">
 
 
 Upstream Recordly is already a real product: auto-zooms, cursor polish, styled frames, webcam bubble, timeline editing, MP4/GIF export. This fork keeps all of that — upstream touchpoints are kept small so merges stay easy — and adds the agent layer:
@@ -57,7 +57,7 @@ Upstream Recordly is already a real product: auto-zooms, cursor polish, styled f
 
 ### A local REST API and a headless server
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/connectors.webp" alt="Robot connected to the local REST API">
+<img align="right" width="180" src="assets/vignettes/rest-api.webp" alt="">
 
 
 `/v1/*` on loopback only, Bearer-token authenticated, with SSE/long-poll events and an OpenAPI description at `GET /v1/openapi.json`. Server mode — `RecordlyAI.exe --server [--port N] [--show]` — creates windows that are never shown, with background throttling off, so capture and export work hidden while the agent works. Recording control (start, pause, resume, stop, cancel, source and settings selection), editor control (project JSON, presets, captions, export jobs) and live markers, zooms and blurs all go through the API. **You decide** the token, the port, and whether anything is visible; nothing listens beyond your own machine.
@@ -67,7 +67,7 @@ Upstream Recordly is already a real product: auto-zooms, cursor polish, styled f
 
 ### Narration and subtitles, journaled live
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/voices.webp" alt="Robot narrating with subtitles">
+<img align="right" width="180" src="assets/vignettes/narration.webp" alt="">
 
 
 During a take the agent sends narration audio and subtitle lines as it works. They are written to a session journal in recording time — pauses excluded — and merged onto the timeline at stop, **after** the idle speed-ups, so they line up with what viewers actually see. Merging is idempotent; the native capture's start offset is absorbed by comparing the recording clock with the video duration. Speech-to-text runs through the CallAPICall bridge (sharing its loaded Whisper) or a local whisper.cpp, so a take can also be transcribed on your machine. Export produces MP4 or GIF, sidecar `.srt`/`.vtt`, and YouTube chapters.
@@ -77,7 +77,7 @@ During a take the agent sends narration audio and subtitle lines as it works. Th
 
 ### Idle speed-up that does not lie
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/cron.webp" alt="Robot compressing idle waits honestly">
+<img align="right" width="180" src="assets/vignettes/idle.webp" alt="">
 
 
 Agents wait: models generate, pages load, installers grind. A still screen longer than 6 seconds (you set the threshold) is automatically compressed to about 10 seconds, capped at 16×, middle cut, one second kept at normal speed at both ends, source audio muted — and a badge says so. Narration and subtitles are protected spans: never sped up, never covered. The viewer sees an honest edit, not a fake instant result.
@@ -87,7 +87,7 @@ Agents wait: models generate, pages load, installers grind. A still screen longe
 
 ### A skill and a demo runner
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/plans.webp" alt="Robot planning a versioned demo script">
+<img align="right" width="180" src="assets/vignettes/skill-runner.webp" alt="">
 
 
 `skills/recordly-ai-demo` ships the agent skill for Claude Code, Codex, Gemini CLI and Hermes, a Python CLI, and `demo_runner.py`: a YAML demo script — UI-automation actions, semantic waits ("wait until this text appears", not "sleep 3"), retries with discard, and `kind: agent` steps where the model improvises. A demo becomes a versioned file: re-shoot it for every release, in every language, and it comes out the same. Zoom targets UI rectangles, secrets can be blurred, and presets carry your house style.
@@ -97,7 +97,7 @@ Agents wait: models generate, pages load, installers grind. A still screen longe
 
 ## How a demo is made
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/record.webp" alt="Robot recording a demo">
+<img align="right" width="180" src="assets/vignettes/how-demo.webp" alt="">
 
 
 1. **Script.** You or the agent writes the demo as YAML, or the agent plans it from the code, your instructions, or a prior exploration of the app.
@@ -112,7 +112,7 @@ The recursive proof writes itself: this tool's own launch video, produced by thi
 
 ## Honest limits
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/vault.webp" alt="Robot guarding honest limits">
+<img align="right" width="180" src="assets/vignettes/honest-limits.webp" alt="">
 
 
 - **No downloadable fork release yet.** Build from source, with the toolchain above. The fork disables upstream auto-updates until it has its own release feed, and keeps its own identity (`RecordlyAI.exe`, its own user-data folder; an upstream install's preferences are imported once).
@@ -126,7 +126,7 @@ The recursive proof writes itself: this tool's own launch video, produced by thi
 
 ## State
 
-<img align="right" width="180" src="https://raw.githubusercontent.com/nuspy/tadamoo/master/docs/assets/readme/art/evolve.webp" alt="Robot evolving Recordly AI">
+<img align="right" width="180" src="assets/vignettes/state.webp" alt="">
 
 
 Upstream: a mature recorder and editor. The fork: REST API, headless server, live narration/subtitle journal, idle speed-up, STT bridge, agent skill and demo runner — working, in one large body of changes, not yet packaged as a release. First priorities: a downloadable Windows build, a real run on a clean machine documented in the open, and the meta-demo.
