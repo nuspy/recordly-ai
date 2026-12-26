@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/banner.webp" width="100%" alt="Recordly AI"></p>
-
 <!-- BANNER PLACEHOLDER: robot-family banner — the TaDaMoo robot with a clapperboard,
      directing a screen recording, deep navy/amber. Replace this comment with
      <p align="center"><img src="docs/assets/banner.webp" width="100%" alt="Recordly AI"></p> -->
