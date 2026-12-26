@@ -1,417 +1,83 @@
-Language: EN | [简中](README.zh-CN.md)
+<!-- BANNER PLACEHOLDER: robot-family banner — the TaDaMoo robot with a clapperboard,
+     directing a screen recording, deep navy/amber. Replace this comment with
+     <p align="center"><img src="docs/assets/banner.webp" width="100%" alt="Recordly AI"></p> -->
+<p align="center"><b>Recordly AI</b></p>
 
-<p align="center">
-  <img width="220" alt="Recordly Logo" src="https://github.com/user-attachments/assets/414b8838-6731-45d4-a815-6e3c0aa1fe52" />
-</p>
+<p align="center"><b>Your agent shoots the demo. You just say what to show.</b></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-111827?style=for-the-badge" alt="macOS Windows Linux" />
-  <img src="https://img.shields.io/badge/open%20source-AGPL3.0-2563eb?style=for-the-badge" alt="AGPL 3.0 license" />
-</p>
+Product demos die in production: recording, zooming on the right detail, cutting the waits, narrating, subtitling, exporting — an afternoon of fiddling for ninety seconds of video. Recordly AI hands that afternoon to an AI agent. It is a fork of the open-source screen recorder [Recordly](https://github.com/webadderallorg/Recordly) that an agent can drive end to end over a local REST API: record, narrate, subtitle, edit and export a polished software demo, headless if you want, while the agent operates the app being shown with its own tools.
 
-> **Recordly AI** — this fork adds a local REST API, a headless `--server` mode, live
-> subtitles/narration from AI agents, automatic speed-up of idle waits (AI generations) and an
-> agent skill for Claude Code, Codex, Gemini CLI and Hermes. See [docs/recordly-ai.md](docs/recordly-ai.md)
-> and [skills/recordly-ai-demo](skills/recordly-ai-demo/SKILL.md).
->
-> This repository is a fork of [webadderallorg/Recordly](https://github.com/webadderallorg/Recordly) under the same AGPL-3.0
-> licence. `main` follows the upstream project; `master` carries the fork's changes.
+Recordly AI does not move the mouse. The agent drives your application; Recordly AI records it, journals the narration and subtitles live, compresses the dead waits, and renders the finished video. The division is deliberate: any agent that can use a computer — Claude Code, Codex, Gemini CLI, Hermes, or [TaDaMoo](https://tadamoo.com) on your own machine — becomes a demo studio.
 
-### Create polished demo videos in minutes
-[Recordly](https://www.recordly.dev) is your **open-source screen recorder** and editor for **walkthroughs, demos, product videos**, and more. 
-**Accepting PRs.**
+<p align="center">part of the <a href="https://tadamoo.com">TaDaMoo</a> family · AGPL-3.0<br><sub>⭐ Like it? A star helps other people find it.</sub></p>
 
-<img width="1280" height="720" alt="MP4 to GIF export (4)" src="https://github.com/user-attachments/assets/e6d68606-5fc0-4f70-99cd-7521982dc13b" />
+## Install
 
+There is no downloadable build of this fork yet — that is the first item on its own roadmap, stated plainly instead of sending you to someone else's release. Build from source:
 
----
-### Backed by the community
-<a href="https://coderabbit.link/recordly"><img width="400" alt="CodeRabbit Typemark" src="https://github.com/user-attachments/assets/3926ecfd-8652-4f2d-8da8-ac7641017cf5" /></a>
-
----
-
-## What is Recordly?
-
-Recordly is a desktop app for recording and editing screen captures with motion-driven presentation tools built in. Instead of sending raw footage to a motion designer just to add zooms, cursor polish, or a styled background, Recordly handles that workflow in one place for free.
-
-Recordly runs on:
-
-- **macOS** 14.0+
-- **Windows** 10 Build 19041+
-- **Linux** on modern distros
-
-Platform notes:
-
-- **macOS** uses native ScreenCaptureKit-based capture helpers.
-- **Windows** uses a native Windows Graphics Capture (WGC) helper on supported builds, with native WASAPI audio support.
-- **Linux** records through Electron capture APIs. Cursor hiding is not supported on Linux today.
-
----
-
-# Core Features
-
-## Auto-zooms, cursor polish, and styled frames
-Recordly can automatically emphasize activity with zoom suggestions, smooth cursor movement, add motion effects, and place the final composition inside a styled frame with wallpapers, colors, gradients, blur, padding, and shadows.
-
-<p>
-  <img src="./docs/media/feature1.gif" width="450" alt="Recordly cursor and zoom demo video">
-</p>
-
-## Dynamic webcam bubble overlays
-Add webcam footage as an overlay bubble, position it with presets or custom coordinates, mirror it, control shadow and roundness, and optionally make it react to zoom so it stays visually balanced during motion.
-
-<p>
-  <img src="./docs/media/feature2.gif" width="450" alt="Recordly webcam overlay demo video">
-</p>
-
-## Timeline editing built for demos
-Use drag-and-drop timeline tools for zooms, trims, speed regions, annotations, extra audio regions, and crop-aware edits. Save and reopen work as `.recordly` project files.
-
-<p>
-  <img width="450" alt="timeline editor" src="https://github.com/user-attachments/assets/3692bd8f-7b8d-4a93-b696-d17c828487ea" />
-</p>
-
-## Extensions & Marketplace
-
-Recordly has a community-driven extension system. Anyone can build and publish extensions that add new capabilities to Recordly — cursor click sounds, device frames, browser mockups, wallpapers, render hooks, settings panels, and more.
-
-Browse and install community extensions from the [Recordly Marketplace](https://marketplace.recordly.dev/extensions).
-
----
-
-## All Features
-
-### Recording
-
-- Record an entire display or a single app window
-- Jump directly from recording into the editor
-- Capture microphone audio and system audio
-- Use native capture backends where supported
-- Resume editing from saved `.recordly` project files
-- Open existing recordings or existing project files from the app
-
-### Timeline and Editing
-
-- Drag-and-drop timeline editing
-- Trim unwanted sections
-- Add manual zoom regions
-- Use automatic zoom suggestions based on cursor activity
-- Add speed-up and slow-down regions
-- Add text, image, and figure annotations
-- Add extra audio regions on the timeline
-- Crop the recorded frame
-- Save and reopen projects with editor state preserved
-
-### Cursor Controls
-
-- Show or hide the rendered cursor overlay
-- Cursor size adjustment
-- Cursor smoothing
-- Cursor motion blur
-- Cursor click bounce
-- Cursor sway
-- Cursor loop mode for cleaner looping exports
-- macOS-style cursor assets for the rendered overlay
-
-### Webcam Overlay
-
-- Enable or disable webcam overlay footage
-- Upload, replace, or remove webcam footage
-- Mirror webcam footage
-- Size control
-- Preset positions and custom X/Y placement
-- Margin control
-- Roundness control
-- Shadow control
-- Optional zoom-reactive webcam scaling
-
-### Frame Styling and Backgrounds
-
-- Built-in wallpapers
-- Runtime wallpaper discovery from the wallpapers directory
-- Custom uploaded backgrounds
-- Solid color backgrounds
-- Gradient backgrounds
-- Frame padding
-- Rounded corners
-- Background blur
-- Drop shadows
-- Aspect ratio presets for the final frame
-
-### Export
-
-- MP4 export
-- GIF export
-- Export quality selection
-- GIF frame-rate selection
-- GIF loop toggle
-- GIF size presets
-- Aspect ratio and output dimension controls
-- Reveal exported files in the system file manager
-
-### Workflow and Usability
-
-- Customizable keyboard shortcuts
-- In-app shortcut reference
-- Feedback and issue links from the editor
-- Project persistence for editor preferences
-- Faster preview recovery after export
----
-
-# Screenshots
-
-<p align="center">
-  <img src="https://i.postimg.cc/8CrQtGJf/Screenshot-2026-04-30-at-5-11-52-pm.png" width="700" alt="Recordly recording interface screenshot">
-</p>
-
-<p align="center">
-  <img src="https://i.postimg.cc/pLSMfrTM/Screenshot-2026-04-30-at-5-11-45-pm.png" width="700" alt="Recordly editor screenshot">
-</p>
-
-<p align="center">
-  <img src="https://i.postimg.cc/Zn9VY6bg/Screenshot-2026-03-18-at-6-32-59-pm.png" width="700" alt="Recordly timeline screenshot">
-</p>
-
----
-
-# Installation
-
-## Download a build
-
-Prebuilt releases are available at:
-
-https://github.com/webadderallorg/Recordly/releases
-
----
-
-## Arch Linux / Manjaro (yay)
-
-Install from the AUR ([recordly-bin](https://aur.archlinux.org/packages/recordly-bin)):
-
-```bash
-yay -S recordly-bin
 ```
-
-PKGBUILD, desktop entry, release sync, and optional **local-from-source** packaging live in **[recordly-aur](https://github.com/firtoz/recordly-aur)** so this repository stays free of Arch release chores. For maintainer contact and how the package is updated, see that repo or the AUR package page.
-
----
-
-## Build from source
-
-### Prerequisites
-
-**macOS:** Xcode Command Line Tools (`xcode-select --install`).
-
-**Linux (Ubuntu/Debian):**
-
-```bash
-sudo apt install build-essential cmake libx11-dev libxtst-dev libxrandr-dev libxt-dev
-```
-
-**Windows:** Visual Studio 2022 (or Build Tools) with the C++ workload and CMake.
-
-### Steps
-
-```bash
-git clone https://github.com/webadderallorg/Recordly.git recordly
-cd recordly
+git clone https://github.com/nuspy/recordly-ai && cd recordly-ai
 npm install
-npm run dev
+npm run build:win        # or build:mac / build:linux
 ```
 
-For packaged builds:
+Prerequisites: Windows — Visual Studio 2022 (or Build Tools) with the C++ workload and CMake; macOS — Xcode Command Line Tools; Linux (Ubuntu/Debian) — `build-essential cmake libx11-dev libxtst-dev libxrandr-dev libxt-dev`.
 
-```bash
-npm run build
+Then give your agent the skill:
+
+```
+python skills/recordly-ai-demo/scripts/install.py -g --deps   # ~/.claude, ~/.agents, ~/.gemini, Hermes
+python skills/recordly-ai-demo/scripts/recordly_ai.py launch
+python skills/recordly-ai-demo/scripts/recordly_ai.py select --title "Notepad"
+python skills/recordly-ai-demo/scripts/recordly_ai.py start
+python skills/recordly-ai-demo/scripts/recordly_ai.py narrate "Hello" --audio hello.wav --wait
+python skills/recordly-ai-demo/scripts/recordly_ai.py stop
+python skills/recordly-ai-demo/scripts/recordly_ai.py export --out demo.mp4 --sidecar
 ```
 
-Target-specific build commands are also available:
+Platforms: Windows 10 build 19041+ (native Windows Graphics Capture helper, WASAPI audio), macOS 14+ (ScreenCaptureKit), Linux on modern distros (Electron capture; system audio usually needs PipeWire). The agent path is Windows-first today — see Honest limits.
 
-- `npm run build:mac`
-- `npm run build:win`
-- `npm run build:linux`
+## What the fork adds
 
----
+Upstream Recordly is already a real product: auto-zooms, cursor polish, styled frames, webcam bubble, timeline editing, MP4/GIF export. This fork keeps all of that — upstream touchpoints are kept small so merges stay easy — and adds the agent layer:
 
-## macOS: "App cannot be opened"
+### A local REST API and a headless server
 
-Locally built apps may be quarantined by macOS.
+`/v1/*` on loopback only, Bearer-token authenticated, with SSE/long-poll events and an OpenAPI description at `GET /v1/openapi.json`. Server mode — `RecordlyAI.exe --server [--port N] [--show]` — creates windows that are never shown, with background throttling off, so capture and export work hidden while the agent works. Recording control (start, pause, resume, stop, cancel, source and settings selection), editor control (project JSON, presets, captions, export jobs) and live markers, zooms and blurs all go through the API. **You decide** the token, the port, and whether anything is visible; nothing listens beyond your own machine.
 
-Remove the quarantine flag with:
+### Narration and subtitles, journaled live
 
-```bash
-xattr -rd com.apple.quarantine /Applications/Recordly.app
-```
+During a take the agent sends narration audio and subtitle lines as it works. They are written to a session journal in recording time — pauses excluded — and merged onto the timeline at stop, **after** the idle speed-ups, so they line up with what viewers actually see. Merging is idempotent; the native capture's start offset is absorbed by comparing the recording clock with the video duration. Speech-to-text runs through the CallAPICall bridge (sharing its loaded Whisper) or a local whisper.cpp, so a take can also be transcribed on your machine. Export produces MP4 or GIF, sidecar `.srt`/`.vtt`, and YouTube chapters.
 
----
+### Idle speed-up that does not lie
 
-# System Requirements
+Agents wait: models generate, pages load, installers grind. A still screen longer than 6 seconds (you set the threshold) is automatically compressed to about 10 seconds, capped at 16×, middle cut, one second kept at normal speed at both ends, source audio muted — and a badge says so. Narration and subtitles are protected spans: never sped up, never covered. The viewer sees an honest edit, not a fake instant result.
 
-| Platform | Minimum version | Notes |
-|---|---|---|
-| **macOS** | macOS 14.0 (Sonoma) | Required for ScreenCaptureKit audio and microphone capture. |
-| **Windows** | Windows 10 20H1 (Build 19041, May 2020) | Required for the native Windows Graphics Capture (WGC) helper and best cursor-hiding behavior. |
-| **Linux** | Any modern distro | Recording works through Electron capture. System audio generally requires PipeWire. |
+### A skill and a demo runner
 
-> [!IMPORTANT]
-> On Windows builds older than 19041, recording can still work through fallback capture, but the real OS cursor may remain visible in recordings.
+`skills/recordly-ai-demo` ships the agent skill for Claude Code, Codex, Gemini CLI and Hermes, a Python CLI, and `demo_runner.py`: a YAML demo script — UI-automation actions, semantic waits ("wait until this text appears", not "sleep 3"), retries with discard, and `kind: agent` steps where the model improvises. A demo becomes a versioned file: re-shoot it for every release, in every language, and it comes out the same. Zoom targets UI rectangles, secrets can be blurred, and presets carry your house style.
 
----
+## How a demo is made
 
-# Usage
+1. **Script.** You or the agent writes the demo as YAML, or the agent plans it from the code, your instructions, or a prior exploration of the app.
+2. **Take.** The agent launches the app, starts recording through the API, drives the interface with its own computer-use tools, and sends narration and subtitles live.
+3. **Edit.** At stop, the journal merges: narration placed, idle waits compressed with the honest badge, zooms and blurs applied.
+4. **Export.** MP4/GIF with sidecar subtitles and chapters — or open the `.recordly` project and polish by hand in the upstream editor.
 
-## Record
+The recursive proof writes itself: this tool's own launch video, produced by this tool, narrated by an agent, from a script in the repo.
 
-1. Launch Recordly.
-2. Select a screen or window.
-3. Choose microphone and system-audio options.
-4. Start recording.
-5. Stop recording to open the editor.
+## Honest limits
 
-## Edit
+- **No downloadable fork release yet.** Build from source, with the toolchain above. The fork disables upstream auto-updates until it has its own release feed, and keeps its own identity (`RecordlyAI.exe`, its own user-data folder; an upstream install's preferences are imported once).
+- **Windows-first agent path.** macOS and Linux inherit upstream capture, but the headless automation path is proven on Windows; on Linux the real cursor cannot be hidden, so exports may show both cursors.
+- **No MCP wrapper yet** — agents talk REST or use the skill's CLI. Selector self-healing is absent: a demo script that targets UI elements can break when the app changes, which is what semantic waits and retries are for.
+- **The name is borrowed.** Recordly is upstream's name and mark; this fork carries it under AGPL-3.0 with credit, and a name of its own is an open decision.
+- **Licence is AGPL-3.0**, inherited and binding: use it, fork it, but network use carries source obligations. That is the deal, stated up front.
 
-Inside the editor you can:
+## State
 
-- add trims, zooms, speed regions, and annotations
-- tune cursor behavior and preview volume
-- style the frame with wallpapers, colors, gradients, blur, padding, and corners
-- add or adjust webcam overlay footage
-- add extra audio regions
-- crop the frame and choose an aspect ratio
-
-Save your work anytime as a `.recordly` project.
-
-## Export
-
-Export options include:
-
-- **MP4** for standard video output
-- **GIF** for lightweight sharing and loops
-
-You can adjust format-specific settings such as quality, GIF frame rate, GIF looping, and output size before export.
+Upstream: a mature recorder and editor. The fork: REST API, headless server, live narration/subtitle journal, idle speed-up, STT bridge, agent skill and demo runner — working, in one large body of changes, not yet packaged as a release. First priorities: a downloadable Windows build, a real run on a clean machine documented in the open, and the meta-demo.
 
 ---
 
-# Limitations
-
-### Cursor capture
-
-Recordly renders a polished cursor overlay on top of the recording. Platform cursor-hiding behavior still depends on OS support.
-
-**macOS**
-- ScreenCaptureKit can exclude the real cursor cleanly.
-
-**Windows**
-- Best results require Windows 10 Build 19041+ and the native capture helper.
-- Older builds fall back to Electron capture, so the real cursor may remain visible.
-
-**Linux**
-- Electron desktop capture does not currently support cursor hiding.
-- If you also enable the rendered cursor overlay, exports may show both the real cursor and the styled cursor.
-
-### System audio
-
-System audio support varies by platform.
-
-**Windows**
-- Native WASAPI support
-
-**Linux**
-- Usually requires PipeWire
-
-**macOS**
-- Requires macOS 14.0+ and the ScreenCaptureKit-based workflow
-
----
-
-# How It Works
-
-Recordly combines a platform-specific capture layer with a renderer-driven editor and export pipeline.
-
-**Capture**
-- Electron coordinates recording and application flow
-- macOS uses native ScreenCaptureKit helpers
-- Windows uses a native Windows Graphics Capture (WGC) helper and native audio helpers where available
-
-**Editing**
-- Timeline regions define zooms, trims, speed changes, audio overlays, and annotations
-- Cursor and webcam styling are applied in the editor state
-
-**Rendering**
-- Scene composition is handled by **PixiJS**
-
-**Export**
-- The same scene logic used in preview is rendered into exported MP4 or GIF output
-
-**Projects**
-- `.recordly` files store the source media path plus editor state so work can be reopened later
-
----
-
-# Contribution
-
-Contributions are welcome.
-
-Areas where help is especially useful:
-
-- Linux capture and cursor behavior
-- Export performance and stability
-- UI and UX refinement
-- Localisation work
-- Additional editor tools and workflow polish
-
-Please keep pull requests focused, test recording/edit/export flows, and avoid unrelated refactors.
-
-See `CONTRIBUTING.md` for guidelines.
-
----
-
-# Community
-
-Bug reports and feature requests:
-
-https://github.com/webadderallorg/Recordly/issues
-
-Pull requests are welcome.
-
----
-
-# Hall of Supporters
-
-[![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/webadderall)
-
-- Tom Egan @tomegan on X
-- Robin Ebers @robinebers on X
-- Tadees
-- buildwithfur
-- piccinato
-- Tobias
-- Anonymous Supporter
-- Tandava Appadoo
-- Digitalfastmind
-- Roberto Marcelino
-- Tony
-- Rajan RK
-- Francesco
-- Erwan
-- Anonymous supporter
-
----
-
-# License
-
-Recordly is licensed under the **AGPL 3.0**.
-
----
-
-# Credits
-
-## Acknowledgements
-
-Recordly originally started as a fork of [OpenScreen](https://github.com/siddharthvaddem/openscreen). Over 80% of code has diverged since.
-Many features of OpenScreen such as its zoom animations are directly ported from early versions of Recordly.
-
-Created by  
-[@webadderall](https://x.com/webadderall)
-
----
+*Recordly AI is part of a small solar system of local-first AI products by Andrea Taini — the harness is [TaDaMoo](https://tadamoo.com); this is the camera crew. Fork of [webadderallorg/Recordly](https://github.com/webadderallorg/Recordly), AGPL-3.0.*
